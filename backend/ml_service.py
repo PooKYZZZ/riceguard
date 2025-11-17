@@ -27,16 +27,12 @@ try:
 except Exception:  # pragma: no cover - runtime availability guard
     TF_OK = False
     resnet50_preprocess = None
-<<<<<<< HEAD
-
 # Calibration module import (always available for tests)
 try:
     from calibration import ModelCalibrator, CalibrationConfig
     CALIBRATION_OK = True
 except Exception:  # pragma: no cover - calibration import guard
     CALIBRATION_OK = False
-=======
->>>>>>> f9442d98c1bbe73da34f83dd1f1d6d79b14dde85
 
 
 # ---------------- Paths ---------------- #

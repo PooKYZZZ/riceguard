@@ -1,12 +1,9 @@
 # backend/tests/test_fc_login.py
 def test_FC_LOGIN_001_empty_fields_returns_422(client):
-<<<<<<< HEAD
     """
     Click Login with both fields empty.
     Expected: 422 Unprocessable Entity (validation error)
     """
-=======
->>>>>>> f9442d98c1bbe73da34f83dd1f1d6d79b14dde85
     r = client.post("/api/v1/auth/login", json={})
     assert r.status_code == 422
     # message corresponds to "Email and password are required."
