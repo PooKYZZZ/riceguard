@@ -1,0 +1,51 @@
+{
+  "calibration_method": "temperature",
+  "params_file": "backend/calibration_params.json",
+  "ece_before": 0.0647,
+  "ece_after": 0.0529,
+  "brier_before": 0.0964,
+  "brier_after": 0.0963,
+  "sample_results": [
+    {
+      "file": "rice-leaf-blast1.jpeg",
+      "disease": "leaf_blast",
+      "raw": 0.6205,
+      "calibrated": 0.6205
+    },
+    {
+      "file": "rice-leaf-blast1.jpeg",
+      "disease": "leaf_blast",
+      "raw": 0.6205,
+      "calibrated": 0.6205
+    },
+    {
+      "file": "bacterial_leaf_blight (110).jpg",
+      "disease": "bacterial_leaf_blight",
+      "raw": 1.0,
+      "calibrated": 1.0
+    },
+    {
+      "file": "blast-leaf.jpg",
+      "disease": "leaf_scald",
+      "raw": 0.5638,
+      "calibrated": 0.5638
+    },
+    {
+      "file": "brown-spot-3.jpg",
+      "disease": "bacterial_leaf_blight",
+      "raw": 0.586,
+      "calibrated": 0.586
+    }
+  ],
+  "preserves_ordering": true,
+  "timestamp": "2025-11-17T18:54:25.051063",
+  "test_summary": {
+    "calibration_methods_tested": [
+      "temperature",
+      "platt",
+      "isotonic"
+    ],
+    "image_tests_performed": 10,
+    "successful_image_predictions": 10
+  }
+}

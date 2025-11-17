@@ -1,17 +1,21 @@
-/* Prevent page scroll and set full height */
+/* Prevent page scroll and set full height - ONLY for login page */
 html, body, #root {
   height: 100%;
   margin: 0;
-  overflow: hidden; /* Disable scrolling */
 }
 
-/* App wrapper */
+/* App wrapper - allow scrolling for pages that need it */
 .App {
   position: relative;
   color: white;
   text-shadow: 0 1px 3px rgba(0,0,0,0.7);
-  height: 100%;
+  min-height: 100%;
   width: 100%;
+}
+
+/* Landing page specific - prevent scrolling */
+.App.landing-page {
+  height: 100vh;
   overflow: hidden;
 }
 

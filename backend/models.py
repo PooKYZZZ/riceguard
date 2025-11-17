@@ -102,3 +102,17 @@ class RecommendationOut(BaseModel):
     steps: List[str]
     version: str
     updatedAt: datetime
+
+
+class TeamMember(BaseModel):
+    name: str
+    role: str
+    contribution: str
+
+
+class AboutOut(BaseModel):
+    team_name: str
+    project: str
+    members: List[TeamMember]
+    course: str
+    description: str

@@ -101,7 +101,7 @@ function App() {
   }, [loginOpen]);
 
   return (
-    <div className="App">
+    <div className="App landing-page">
       <img src={bgUrl} alt="background" className="bg-image" />
 
       <div className="content">

@@ -70,3 +70,10 @@ ml/**/*.ckpt
 ml/output/
 ml/tmp/
 backend/uploads/2025-*/
+CLAUDE.md
+FIXES_SUMMARY.md
+frontend/test-results/history-page-desktop.png
+frontend/test-results/landing-page-desktop.png
+frontend/test-results/scan-page-desktop.png
+nul
+backend/ml/model.h5

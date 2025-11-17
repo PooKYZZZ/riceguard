@@ -1,0 +1,14 @@
+{
+  "method": "none",
+  "temperature": 1.0,
+  "platt_params": {},
+  "isotonic_params": {},
+  "ece_before": 0.0,
+  "ece_after": 0.0,
+  "brier_before": 0.0,
+  "brier_after": 0.0,
+  "n_classes": 6,
+  "class_names": ["bacterial_leaf_blight", "brown_spot", "healthy", "leaf_blast", "leaf_scald", "narrow_brown_spot"],
+  "timestamp": "",
+  "version": "1.0"
+}

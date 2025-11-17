@@ -13,9 +13,9 @@ import os
 async def lifespan(app: FastAPI):
     ensure_indexes()
     seed_recommendations()
-    print("🚀 RiceGuard backend ready (Web + Mobile).")
+    print("RiceGuard backend ready (Web + Mobile).")
     yield
-    print("🛑 RiceGuard backend shutting down...")
+    print("RiceGuard backend shutting down...")
 
 
 app = FastAPI(
