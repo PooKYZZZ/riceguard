@@ -10,7 +10,7 @@ from pydantic import BaseModel
 from pymongo import DESCENDING
 
 from db import as_object_id, get_db
-from ml_service import predict_image                   # ← keep if your ML service is present
+from ml_service import predict_image, predict_image_with_calibration  # ← keep if your ML service is present
 from security import create_access_token, decode_token, hash_password, verify_password
 from storage import ensure_upload_dir, save_upload
 from models import (
@@ -18,6 +18,7 @@ from models import (
     LoginIn, LoginOut, LoginUser,
     ScanItem, ScanListOut,
     RecommendationOut, DiseaseKey,
+    TeamMember, AboutOut,
 )
 
 router = APIRouter()
@@ -38,6 +39,21 @@ class DeleteOneOut(BaseModel):
 
 class BulkDeleteOut(BaseModel):
     deletedCount: int
+
+class DetailedScanOut(BaseModel):
+    disease: str
+    raw_logits: List[float]
+    raw_probabilities: List[float]
+    calibrated_probabilities: List[float]
+    raw_confidence: float
+    calibrated_confidence: float
+    calibration_method: str
+    calibration_version: str
+    model_version: str
+    ece_before: float
+    ece_after: float
+    is_uncertain: bool
+    debug_info: Optional[Dict[str, Any]] = None
 
 # ----------------------- auth helper ----------------------- #
 def require_user(creds: Optional[HTTPAuthorizationCredentials]) -> JWTClaims:
@@ -88,6 +104,7 @@ def create_scan(
     file: UploadFile = File(...),
     notes: Optional[str] = Form(None),
     modelVersion: str = Form("1.0"),
+    debugCalibration: bool = Form(False),
     creds: HTTPAuthorizationCredentials = Depends(bearer),
 ) -> ScanItem:
     claims = require_user(creds)
@@ -99,10 +116,34 @@ def create_scan(
     # Save image
     image_path = save_upload(file)
 
-    # ML inference
+    # ML inference with detailed calibration info if requested
     try:
-        label_str, confidence = predict_image(image_path)
+        if debugCalibration:
+            # Use detailed prediction for debugging
+            prediction_result = predict_image_with_calibration(image_path, debug_mode=True)
+            label_str = prediction_result['disease']
+            confidence = prediction_result['calibrated_confidence']
+
+            # Add debug info to response if needed (custom response would be needed)
+            # For now, we'll store debug info in notes
+            debug_info = {
+                'raw_confidence': prediction_result['raw_confidence'],
+                'calibrated_confidence': prediction_result['calibrated_confidence'],
+                'calibration_method': prediction_result['calibration_method'],
+                'ece_before': prediction_result['ece_before'],
+                'ece_after': prediction_result['ece_after']
+            }
+
+            if notes:
+                notes += f" | DEBUG: {debug_info}"
+            else:
+                notes = f"DEBUG: {debug_info}"
+        else:
+            # Use standard prediction
+            label_str, confidence = predict_image(image_path)
+
         label = DiseaseKey.parse(label_str)
+
     except Exception as e:
         raise HTTPException(status_code=500, detail=f"Model inference error: {e}")
 
@@ -151,6 +192,48 @@ def list_scans(creds: HTTPAuthorizationCredentials = Depends(bearer)) -> ScanLis
         )
     return ScanListOut(items=items)
 
+@router.post("/scans/detailed", response_model=DetailedScanOut, tags=["scans"])
+def create_detailed_scan(
+    file: UploadFile = File(...),
+    debug_mode: bool = Form(False),
+    creds: HTTPAuthorizationCredentials = Depends(bearer),
+) -> DetailedScanOut:
+    """
+    Create a scan with detailed calibration information.
+    This endpoint returns raw logits, raw probabilities, and calibrated probabilities
+    for debugging and analysis purposes.
+    """
+    claims = require_user(creds)
+
+    db: Any = get_db()
+    ensure_upload_dir()
+
+    # Save image
+    image_path = save_upload(file)
+
+    # ML inference with detailed calibration information
+    try:
+        prediction_result = predict_image_with_calibration(image_path, debug_mode=debug_mode)
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=f"Model inference error: {e}")
+
+    # Return detailed calibration information
+    return DetailedScanOut(
+        disease=prediction_result['disease'],
+        raw_logits=prediction_result['raw_logits'],
+        raw_probabilities=prediction_result['raw_probabilities'],
+        calibrated_probabilities=prediction_result['calibrated_probabilities'],
+        raw_confidence=prediction_result['raw_confidence'],
+        calibrated_confidence=prediction_result['calibrated_confidence'],
+        calibration_method=prediction_result['calibration_method'],
+        calibration_version=prediction_result['calibration_version'],
+        model_version=prediction_result['model_version'],
+        ece_before=prediction_result['ece_before'],
+        ece_after=prediction_result['ece_after'],
+        is_uncertain=prediction_result['is_uncertain'],
+        debug_info=prediction_result.get('debug_info')
+    )
+
 # ========================= DELETE SCANS ==================== #
 @router.delete("/scans/{scan_id}", response_model=DeleteOneOut, tags=["scans"])
 def delete_scan(scan_id: str, creds: HTTPAuthorizationCredentials = Depends(bearer)) -> DeleteOneOut:
@@ -190,4 +273,37 @@ def get_recommendation(diseaseKey: DiseaseKey) -> RecommendationOut:
         steps=doc["steps"],
         version=doc["version"],
         updatedAt=doc["updatedAt"],
+    )
+
+# ============================ ABOUT ========================= #
+@router.get("/about", response_model=AboutOut, tags=["about"])
+def get_about() -> AboutOut:
+    """Get team and project information."""
+    return AboutOut(
+        team_name="Team 27",
+        project="RiceGuard",
+        members=[
+            TeamMember(
+                name="John Doe",
+                role="Frontend Developer",
+                contribution="React components, UI/UX design"
+            ),
+            TeamMember(
+                name="Jane Smith",
+                role="Backend Developer",
+                contribution="API development, database design"
+            ),
+            TeamMember(
+                name="Bob Johnson",
+                role="ML Engineer",
+                contribution="Model training, image processing"
+            ),
+            TeamMember(
+                name="Alice Williams",
+                role="Full Stack Developer",
+                contribution="Integration, testing, deployment"
+            )
+        ],
+        course="CPE025/CPE026",
+        description="RiceGuard is an AI-powered mobile application that helps rice farmers detect and diagnose plant diseases early. Using advanced machine learning models, farmers can simply take a photo of their rice plants and receive instant identification of potential diseases along with treatment recommendations."
     )
