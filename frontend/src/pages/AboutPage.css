@@ -332,7 +332,8 @@
   z-index: 1;
 }
 
-.avatar-placeholder {
+.avatar-placeholder,
+.avatar-fallback {
   width: clamp(48px, 6vw, 64px);
   height: clamp(48px, 6vw, 64px);
   border-radius: 50%;

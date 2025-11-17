@@ -3,6 +3,7 @@ import React, { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import "./AboutPage.css";
 import { getAbout } from "../api";
+import TeamCard from "../components/TeamCard";
 
 function AboutPage() {
   const [aboutData, setAboutData] = useState(null);
@@ -287,41 +288,9 @@ function AboutPage() {
         >
           <h2 className="section-title">Meet Our Team</h2>
           <div className={`team-grid ${useHorizontalScroll ? 'scrollable' : ''}`}>
-            {displayData.members?.map((member, index) => {
-              const imageSlug = member.imageSlug || member.name.toLowerCase().replace(/\s+/g, '_');
-              const placeholderPath = `${process.env.PUBLIC_URL}/team/placeholders/${imageSlug}.svg`;
-              const initials = member.name.split(' ').map(n => n[0]).join('');
-              
-              return (
-                <div key={index} className="team-card">
-                  <div className="member-avatar">
-                    <img 
-                      src={placeholderPath}
-                      alt={member.name}
-                      role="img"
-                      aria-label={`Photo placeholder: ${member.name}`}
-                      className="avatar-image"
-                      onError={(e) => {
-                        // Fallback to initials if SVG fails
-                        e.target.style.display = 'none';
-                        const placeholder = e.target.nextSibling;
-                        if (placeholder) placeholder.style.display = 'flex';
-                      }}
-                    />
-                    <div className="avatar-placeholder" style={{ display: 'none' }}>
-                      {initials}
-                    </div>
-                  </div>
-                  <div className="member-info">
-                    <h3 className="member-name">{member.name}</h3>
-                    <div className="member-role-badge">
-                      {member.role}
-                    </div>
-                    <p className="member-contribution">{member.contribution}</p>
-                  </div>
-                </div>
-              );
-            })}
+            {displayData.members?.map((member, index) => (
+              <TeamCard key={index} member={member} index={index} />
+            ))}
           </div>
         </div>
 
