@@ -119,6 +119,21 @@ function ScanPage() {
 
   return (
     <div className="scan-page">
+      {/* Background Image */}
+      <img
+        src={`${process.env.PUBLIC_URL}/bg.jpg`}
+        alt="Background"
+        className="bg-image"
+        style={{
+          position: 'fixed',
+          top: 0,
+          left: 0,
+          width: '100%',
+          height: '100%',
+          objectFit: 'cover',
+          zIndex: -1
+        }}
+      />
       {/* Header */}
       <div className="scan-header">
         <div className="logo-section">
