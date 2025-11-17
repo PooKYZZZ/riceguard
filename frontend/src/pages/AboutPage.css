@@ -98,7 +98,7 @@
   text-align: center;
   margin-bottom: 1.5rem;
   padding: 2rem 0;
-  min-height: 60vh;
+  min-height: clamp(40vh, 55vh, 60vh);
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -349,13 +349,16 @@
 }
 
 /* Responsive avatar sizing for existing avatar images */
-.member-avatar img {
+.member-avatar img,
+.member-avatar .avatar-image {
   width: clamp(48px, 6vw, 64px);
   height: clamp(48px, 6vw, 64px);
   border-radius: 50%;
   object-fit: cover;
   border: 3px solid rgba(74, 222, 128, 0.3);
   box-shadow: 0 6px 16px rgba(74, 222, 128, 0.3);
+  display: block;
+  margin: 0 auto;
 }
 
 .member-info {

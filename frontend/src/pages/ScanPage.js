@@ -108,6 +108,7 @@ function ScanPage() {
   };
 
   const handleHistory = () => navigate("/history");
+  const handleAbout = () => navigate("/about");
   const openLogout = () => setLogoutOpen(true);
   const closeLogout = () => setLogoutOpen(false);
   const confirmLogout = () => {
@@ -147,6 +148,7 @@ function ScanPage() {
           <button onClick={openLogout}>Log Out</button>
           <button className="active">Scan</button>
           <button onClick={handleHistory}>History</button>
+          <button onClick={handleAbout}>About Us</button>
         </nav>
       </div>
 

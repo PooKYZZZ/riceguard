@@ -23,22 +23,26 @@ function AboutPage() {
       {
         name: "Mark Angelo Aquino",
         role: "Team Lead",
-        contribution: "Project coordination, architecture design, and system integration"
+        contribution: "Project coordination, architecture design, and system integration",
+        imageSlug: "mark_aquino"
       },
       {
         name: "Faron Jabez Nonan",
         role: "Frontend Developer",
-        contribution: "React web interface, UI/UX design, and user experience"
+        contribution: "React web interface, UI/UX design, and user experience",
+        imageSlug: "faron_nonan"
       },
       {
         name: "Froilan Gayao",
         role: "Backend Developer",
-        contribution: "FastAPI development, database design, and API implementation"
+        contribution: "FastAPI development, database design, and API implementation",
+        imageSlug: "froilan_gayao"
       },
       {
         name: "Eugene Dela Cruz",
         role: "ML Engineer",
-        contribution: "TensorFlow model development, training, and deployment"
+        contribution: "TensorFlow model development, training, and deployment",
+        imageSlug: "eugene_delacruz"
       }
     ],
     tech_stack: [
@@ -283,22 +287,41 @@ function AboutPage() {
         >
           <h2 className="section-title">Meet Our Team</h2>
           <div className={`team-grid ${useHorizontalScroll ? 'scrollable' : ''}`}>
-            {displayData.members?.map((member, index) => (
-              <div key={index} className="team-card">
-                <div className="member-avatar">
-                  <div className="avatar-placeholder">
-                    {member.name.split(' ').map(n => n[0]).join('')}
+            {displayData.members?.map((member, index) => {
+              const imageSlug = member.imageSlug || member.name.toLowerCase().replace(/\s+/g, '_');
+              const placeholderPath = `${process.env.PUBLIC_URL}/team/placeholders/${imageSlug}.svg`;
+              const initials = member.name.split(' ').map(n => n[0]).join('');
+              
+              return (
+                <div key={index} className="team-card">
+                  <div className="member-avatar">
+                    <img 
+                      src={placeholderPath}
+                      alt={member.name}
+                      role="img"
+                      aria-label={`Photo placeholder: ${member.name}`}
+                      className="avatar-image"
+                      onError={(e) => {
+                        // Fallback to initials if SVG fails
+                        e.target.style.display = 'none';
+                        const placeholder = e.target.nextSibling;
+                        if (placeholder) placeholder.style.display = 'flex';
+                      }}
+                    />
+                    <div className="avatar-placeholder" style={{ display: 'none' }}>
+                      {initials}
+                    </div>
+                  </div>
+                  <div className="member-info">
+                    <h3 className="member-name">{member.name}</h3>
+                    <div className="member-role-badge">
+                      {member.role}
+                    </div>
+                    <p className="member-contribution">{member.contribution}</p>
                   </div>
                 </div>
-                <div className="member-info">
-                  <h3 className="member-name">{member.name}</h3>
-                  <div className="member-role-badge">
-                    {member.role}
-                  </div>
-                  <p className="member-contribution">{member.contribution}</p>
-                </div>
-              </div>
-            ))}
+              );
+            })}
           </div>
         </div>
 

@@ -1,7 +1,7 @@
 // src/api.js
 
 const BASE_URL =
-  import.meta?.env?.VITE_API_URL ||
+  (typeof import.meta !== 'undefined' && import.meta?.env?.VITE_API_URL) ||
   process.env.REACT_APP_API_URL ||
   "http://127.0.0.1:8000/api/v1";
 
@@ -111,4 +111,12 @@ export async function bulkDelete(ids, token) {
   });
   if (!res.ok) throw new Error((await res.json()).detail || "Bulk delete failed");
   return res.json(); // { deletedCount }
+}
+
+export async function getAbout(token) {
+  const res = await fetch(`${BASE_URL}/about`, {
+    headers: { ...authHeader(token) },
+  });
+  if (!res.ok) throw new Error((await res.json()).detail || "Fetch about data failed");
+  return res.json(); // { team_name, project, members, course, description }
 }

@@ -2,7 +2,7 @@
 import React, { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import "./HistoryPage.css";
-import { listScans, buildImageUrl, deleteScanSimple, bulkDelete } from "../api";
+import { listScans, buildImageUrl, bulkDelete } from "../api";
 
 function HistoryPage() {
   const [history, setHistory] = useState([]);
@@ -125,12 +125,18 @@ function HistoryPage() {
           <button onClick={() => setLogoutOpen(true)}>Log Out</button>
           <button onClick={() => navigate("/scan")}>Scan</button>
           <button className="active">History</button>
+          <button onClick={() => navigate("/about")}>About Us</button>
         </nav>
       </div>
 
       <div className="history-content">
         <div className="history-toolbar">
-          <h2>Scan History</h2>
+          <div className="history-title-section">
+            <h2>Scan History</h2>
+            <div className="scan-count">
+              {visibleHistory.length} of {history.length} scans
+            </div>
+          </div>
           <div className="history-controls">
             <input
               className="history-search"

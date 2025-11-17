@@ -66,10 +66,23 @@
 /* Toolbar with title left and search on the right */
 .history-toolbar {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   justify-content: space-between;
   gap: 1rem;
   margin-bottom: 1rem;
+}
+
+.history-title-section {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.scan-count {
+  font-size: 0.9rem;
+  color: #81c784;
+  margin-top: -0.5rem;
+  margin-left: 0.5rem;
 }
 
 .history-controls {
@@ -124,9 +137,8 @@
 }
 
 .history-content h2 {
-  text-align: center;
   color: #00e676;
-  margin-bottom: 1.5rem;
+  margin-bottom: 0.5rem;
 }
 
 /* Grid layout for cards */
